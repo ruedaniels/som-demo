@@ -91,7 +91,7 @@ The radius uses a shorter time constant so that it falls just below 1 (to σ₀ 
 - BMU search scans every neuron on every step: O(G²) per step for a G×G grid (linear in the number of neurons), so large grids slow down
 - No convergence guarantee — training never stops on its own and there is no error threshold; the schedules simply decay towards zero
 - Training speed is measured in steps per animation frame, so it depends on the display's refresh rate (about 300 steps per second at speed 5 on a 60 Hz display)
-- Very low η (around 0.01) leaves the map scrambled: the neighbourhood has collapsed before enough learning has happened, and the later BMU-only updates do not restore ordering. No folding or instability was observed anywhere in the slider range (η up to 0.20)
+- Very low η (around 0.01) leaves the map scrambled: the neighbourhood has collapsed before enough learning has happened, and the later BMU-only updates do not restore ordering. At the top of the slider range (η = 0.20) topographic error was no worse than at 0.10, so high η did not visibly hurt topology
 - Once the neighbourhood collapses to the BMU only, nothing enforces smoothness between neighbouring neurons, so topographic error can drift up slightly (observed in offline experiments, not yet measured in the app)
 
 ## Possible Improvements
